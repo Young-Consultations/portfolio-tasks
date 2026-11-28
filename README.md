@@ -12,11 +12,9 @@ Read [`AI_CONTEXT.md`](AI_CONTEXT.md) first. The authority order is:
 3. approved architecture and interface documents
 4. [`docs/releases/next-mvp.md`](docs/releases/next-mvp.md)
 
-V5.10 proposes production source routing through the published immutable
+V5.10 adopted production source routing through the published immutable
 [`ai-sdlc-v5.0.0` router](docs/releases/5.0.0.md), with the closed
-`ai-sdlc-contract/v2` payload unchanged. The V5 source pin takes effect only
-on separately authorized merge. Deployed Runtime Preflight, no-cost REAL
-readiness and fresh-delivery REAL acceptance remain separate evidence gates.
+`ai-sdlc-contract/v2` payload unchanged. Portfolio PR #177 adopted the immutable V5 source router; V5.12b accepted the specific controlled REAL delivery #178 and its terminal projection. V5.13 final owner acceptance remains pending. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). No additional REAL execution is authorized.
 Historical 3.0.3 and 4.0.0 evidence remains release-specific.
 
 ## Historical Issue 135 recovery state
@@ -48,7 +46,7 @@ The portfolio source path constructs the exact closed task schema, binds the one
 human `status:approved` action to every authoritative routing field, and grants
 the reusable router its required `actions: read` permission. The organization
 router is the sole writer of the receiver-compatible `ai-sdlc-admission:v2`
-journal marker; the source projects `queued` only after routing succeeds.
+journal marker before dispatch, binding release and activation evidence; the source projects `queued` only after routing succeeds and terminal evidence is absent.
 Receiver-validated results return through authenticated
 `repository_dispatch`; the target never directly invokes source projection or supplies a source
 write token.
@@ -63,10 +61,7 @@ production, and secret-output counters at zero.
 This evidence is target compatibility evidence, not activation or production readiness. The
 portfolio target remains disabled. The V5 source migration selects
 `ai-sdlc-v5.0.0`; organization activation continues to enable only
-`consulting-playbook`. Deployed Runtime Preflight and fresh-identity REAL
-acceptance are not established by this change. The independent stale-content-baseline defect
-[consulting-playbook #93](https://github.com/Young-Consultations/consulting-playbook/issues/93)
-must be assessed before cost-bearing acceptance. Never replay the finalized
+`consulting-playbook`. Deployed Runtime Preflight and fresh-identity REAL acceptance passed separately for V5 #178. The historical stale-content-baseline defect [consulting-playbook #93](https://github.com/Young-Consultations/consulting-playbook/issues/93) was a predecessor acceptance concern. Rollback is deny-only; DEF-0105 remains accepted-risk. Never replay the finalized
 delivery in [.github #111](https://github.com/Young-Consultations/.github/issues/111).
 The following 3.0.3 path is historical evidence. Fresh issue #154 verified the initial live route on 2.4.5. Issue #156 exposed the
 result-writer identity defect; issue #159 exposed the split-release receiver
@@ -76,7 +71,7 @@ cross-release reuse boundary. Fresh #159 REAL acceptance is complete: first
 delivery produced one receiver-validated `draft-pr-created` projection and PR
 #82; the unchanged second delivery returned `duplicate-reused` for the same
 branch and PR before Codex, with no second receiver forwarding or source
-terminal projection. Final MVP disposition remains human-owned under #121.
+terminal projection. Historical #121 was a separate human MVP disposition; current V5 closeout remains under organization #77.
 
 GitHub Projects synchronization and Slugger issue mirroring remain outside the selected MVP. No
 workflow here mutates a Project or a sibling repository.

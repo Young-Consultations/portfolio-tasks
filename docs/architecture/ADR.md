@@ -142,6 +142,8 @@ reviewed receiver deployment identities, but removes target authority over recei
 source writes. **Consequences:** The source admission marker is an exact v2 JSON binding and
 identical terminal results are idempotent.
 
+**Current implementation clarification (not ADR approval):** V5 router owns the admission marker on the source issue, including release and activation binding. The enabled consulting path uses `RESULT_WRITER_PRIVATE_KEY` only for the receiver to mint its scoped App token. The receiver forwards to the source; source terminal projection requires trusted receipt/effect and does not close the issue. Historical disabled-target interfaces remain distinct. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). All ADR approval statuses remain unchanged.
+
 ## ADR-015 — Patch recovery preserves history and uses non-recursive evidence pins
 
 **Context:** The 2.3.0 compatibility commit is internally incompatible, and an early recovery

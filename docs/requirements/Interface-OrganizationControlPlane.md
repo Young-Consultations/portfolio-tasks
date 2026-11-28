@@ -11,13 +11,12 @@ amended or retagged.
 Exact closed schemas and shared fixtures are vendored here only for deterministic validation and
 bound by their approved Git blob identities. The organization remains their owner.
 The V5.10 source router migration selects the published immutable
-`ai-sdlc-v5.0.0` tag at `3cce887fc393fa80ed8f79308ca9b9c7241ce622` after separately
-reviewed merge. Absence of the selected immutable tag fails closed; a mutable
+`ai-sdlc-v5.0.0` tag at `3cce887fc393fa80ed8f79308ca9b9c7241ce622` through separately
+reviewed and merged PR #177. Absence of the selected immutable tag fails closed; a mutable
 `main` fallback is forbidden. Prior 4.0.0 attestation remains historical.
 The portfolio repository's **disabled** local target still retains its
 separately pinned historical 2.3.2 compatibility receiver; that local target
-is not a second enabled dispatch path. This source pin change does not
-constitute deployed Runtime Preflight or REAL acceptance.
+is not a second enabled dispatch path. The source pin alone does not constitute deployed Runtime Preflight or REAL acceptance. Portfolio PR #177 adopted the immutable V5 source router; V5.12b accepted the specific controlled REAL delivery #178 and its terminal projection. V5.13 final owner acceptance remains pending. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). No additional REAL execution is authorized.
 
 ## Router
 
@@ -34,6 +33,9 @@ Reusable workflow:
 | output | `failure_category` | Safe failure category. |
 | output | `diagnostic_summary` | Sanitized diagnostic summary. |
 | output | `concurrency_group` | Routing transport concurrency value. |
+| output | `execution_result` | Dispatch status or canonical rejection, not target completion. |
+| output | `activation_revision` | Bound activation revision. |
+| output | `activation_sha256` | Bound activation digest. |
 
 The caller MUST grant `actions: read` because the reusable router requests that permission.
 The source validates its constructed object against the exact local copy of the approved task
@@ -48,25 +50,23 @@ is admission, not target acceptance, result validation, or execution success.
 
 ## Admission journal
 
-After successful routing, the source writes a canonical marker:
+Before target dispatch, the organization V5 router writes the canonical marker on the source issue:
 
 `<!-- ai-sdlc-admission:v2 {canonical JSON} -->`
 
 The JSON contains exactly `contract_version`, `delivery_id`, `correlation_id`,
-`source_issue`, and `target_repository`. The source accepts an identical retry as a no-op and
-fails closed on a conflicting binding. The organization receiver recognizes markers only from its
-immutable trusted-journal-author policy.
+`source_issue`, `target_repository`, `control_plane_release`, `activation_revision`, and `activation_sha256`. V5 sets both delivery and correlation IDs to task_id. The source does not create admission markers; it verifies trusted bindings, projects queued only after successful routing and absence of terminal evidence, and fails closed on conflict. The organization receiver recognizes markers only from its immutable trusted-journal-author policy.
 
 ## Result receiver
 
 Reusable workflow:
-`Young-Consultations/.github/.github/workflows/codex-result-receiver.yml@ai-sdlc-v2.3.2`.
+`Young-Consultations/.github/.github/workflows/codex-result-receiver.yml@ai-sdlc-v5.0.0` for the enabled consulting path. The disabled portfolio target retains its historical 2.3.2 receiver and credential interface.
 
 | Kind | Name | Contract |
 | --- | --- | --- |
 | input | `execution_result` | Required canonical `execution-result/v2` JSON string. |
 | input | `source_issue` | Required `owner/repository#number` binding. |
-| secret | `CODEX_RESULT_TOKEN` | Result-only source-repository credential. |
+| secret | `RESULT_WRITER_PRIVATE_KEY` | Dedicated result-writer App private key, used by the receiver to mint a scoped installation token; not a target-held source-write token. |
 | output | `accepted` | Receiver acceptance, never execution-success authority. |
 | output | `delivery_id` | Validated delivery identity. |
 | output | `correlation_id` | Validated correlation identity. |
@@ -81,14 +81,14 @@ binding, and replay state, the receiver forwards exactly
 `repository_dispatch` event `ai-sdlc-execution-result-v2`.
 
 The source authenticates the receiver dispatch identity, repeats exact result-schema and
-admission-binding validation, projects identical results once, and quarantines conflicts. For the
+admission-binding validation, projects identical results once, and fails closed on conflicts without writing a quarantine label based on untrusted evidence. Exact trusted receipt and visible-effect evidence are required; terminal projection clears obsolete queued/approved labels for the same current revision, not issue closure or human acceptance. For the
 5.0.0 source path, repository variable `PORTFOLIO_RESULT_SENDERS` must
 exactly authorize the immutable organization result-writer identity
-`ai-sdlc-result-writer[bot]`. After the source PR is merged, the
-organization's deployed Runtime Preflight shall independently verify the
+`ai-sdlc-result-writer[bot]`. The
+organization's deployed Runtime Preflight independently verifies the
 actual `portfolio-tasks@main` router-job pin equals `ai-sdlc-v5.0.0`,
 the registered target, secret metadata and the result sender binding.
-This source migration does **not** claim preflight has already passed. The target never directly invokes source
+Deployed V5 preflight 46104263898 passed separately after migration; recheck readiness before any future separately authorized REAL execution. The target never directly invokes source
 projection and never receives a portfolio result-write token.
 
 
@@ -107,7 +107,7 @@ source policy, not an operator input; unreviewed releases fail closed.
 `portfolio-tasks` owns human approval truth and may retain richer internal audit evidence. The
 closed v2 inter-repository task contains only schema-declared fields. The schema-safe `task_id`
 binds all authoritative source material, target, mode, executor, dependencies, and sensitivity.
-Every such change creates a new identity and requires new human approval.
+Every such change creates a new identity and requires new human approval. The only production approval action is a current authorized human `status:approved` label transition bound to the exact material revision; an edit invalidates approval, and queued is never approval. #176 is excluded.
 
 V5 source projection recomputes the immutable receiver visible effect and requires
 an exact trusted receipt. Managed-draft equivalence does not replace exact receipt

@@ -1,11 +1,8 @@
 # portfolio-tasks next-MVP baseline
 
-**Status:** approved MVP scope with source router selecting published
-and attested `ai-sdlc-v3.1.0` only after this reviewed source-consumer
-migration. The selected `ai-sdlc-contract/v2` payload and historical
-disabled-target 2.3.2 compatibility evidence remain unchanged. This is a
-source-pin selection update, **not** proof of deployed 3.1.0 Runtime
-Preflight or REAL acceptance. The 3.0.3 recovery and 2.3.2 compatibility
+**Status:** approved MVP scope; V5 source router adopted through PR #177, unchanged `ai-sdlc-contract/v2` payload and disabled-target 2.3.2 evidence. Portfolio PR #177 adopted the immutable V5 source router; V5.12b accepted the specific controlled REAL delivery #178 and its terminal projection. V5.13 final owner acceptance remains pending. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). No additional REAL execution is authorized.
+
+The historical 3.0.3 recovery and 2.3.2 compatibility
 sequence below are historical target evidence. Initial live-path verification completed on 2.4.5
 through fresh issue #154; issue #156 exposed result-writer defect #83; issue
 #159 then exposed DEF-0073 at the receiver and DEF-0086 when an unchanged retry
@@ -16,8 +13,8 @@ acceptance: the first delivery produced one managed draft PR #82 and one source
 terminal projection, and the unchanged second delivery returned
 `duplicate-reused` for the same delivery/branch/PR before Codex with no second
 receiver/source visible effect. Historical 3.0.3 source acceptance is recorded in the
-[3.0.3 consumer record](3.0.3.md); the new immutable 3.1.0 router pin
-and pending rollout gates are recorded in the
+[3.0.3 consumer record](3.0.3.md); the historical immutable 3.1.0 router pin
+and then-pending rollout gates are recorded in the
 [3.1.0 consumer record](3.1.0.md) and
 [organization control-plane interface](../requirements/Interface-OrganizationControlPlane.md).
 The selected v2 payload, requirement scope, and immutable schema/fixture
@@ -60,13 +57,13 @@ repinning source consumers solely because an enabled/disabled boolean changes.
 
 ## Source-owned approval and admission
 
-`portfolio-tasks` owns source issue identity, intake, human approval truth, material-change invalidation, exact canonical task construction, explicit mode selection, routing initiation, admission journaling, result projection, and reconciliation.
+`portfolio-tasks` owns source issue identity, intake, human approval truth, material-change invalidation, exact canonical task construction, explicit mode selection, routing initiation, result projection, and reconciliation. The organization router owns admission journaling on the source issue.
 
 The source constructs exactly the fields declared by `task-contract/v2`: `contract_version`, `task_id`, `source_issue`, `status`, `executor`, `project`, `priority`, `task_type`, `target_repository`, `parallel_safe`, `dependencies`, `risk`, `scope`, `instructions`, and `created_by`. Unknown, missing, or extra fields fail closed.
 
 The schema-safe `task_id` binds the source issue and complete authoritative revision: task material, target, execution mode, executor, dependencies, and sensitivity. Any material routing-authority change requires a new task identity and fresh human approval. Only `status: approved`, `executor: codex`, no unresolved dependencies, and `not-sensitive` are admissible.
 
-The source workflow grants the least privilege required by the pinned organization router. A successful router result is journaled as one unique `ai-sdlc-admission:v2` JSON binding containing contract, delivery, correlation, source issue, and target. Only after that durable record is the source projected to queued.
+The source workflow grants the least privilege required by the pinned organization router. The V5 router writes one unique `ai-sdlc-admission:v2` binding before dispatch, including contract, delivery, correlation, source issue, target, control-plane release, activation revision and activation digest. V5 task, delivery and correlation identities are equal. Only successful routing with no terminal evidence permits queued projection. The authorized human's current label transition and exact material revision are checked; edits invalidate approval. Never admit #176.
 
 ## Target-owned execution
 
@@ -80,7 +77,7 @@ The AI runtime receives task instructions, repository context, and validation po
 
 The target passes only the bounded result payload/source identity and result-delivery credential required by the organization receiver. Trusted journal-author policy is immutable organization-owned configuration and MUST NOT be supplied by a target.
 
-After schema, caller, admission, and replay validation, the organization receiver forwards the bounded canonical result to the source repository. The source authenticates the receiver event, repeats exact result-schema and admission-binding validation, projects an identical result once, and quarantines conflicting evidence. Receiver acceptance is transport evidence, not execution success.
+After schema, caller, admission, and replay validation, the organization receiver forwards the bounded canonical result to the source repository. The source authenticates the receiver event, repeats exact result-schema and admission-binding validation, projects an identical result once, and fails closed on conflicts without writing a quarantine label from untrusted evidence. The source validates exact trusted receipt and V5 visible-effect digest, removes obsolete approved/queued labels for the same revision, and never automatically closes the issue or marks it done. Receiver acceptance is transport evidence, not execution success or human acceptance.
 
 ## Deterministic evidence
 
@@ -96,7 +93,7 @@ The report is [`.ai-sdlc/conformance/tc-mvp-ci-001.json`](../../.ai-sdlc/conform
 ## Historical recovery sequence and current completion state
 
 The former 2.3.x recovery sequence led to the 2.4.5 initial-live path and is retained
-only as history. Current disposition:
+only as history. Historical disposition:
 
 1. Issue #135 recovery is complete and its older release identities remain immutable evidence.
 2. Issue #117 completed the first-target activation decision; only `consulting-playbook` is enabled.
@@ -115,8 +112,7 @@ only as history. Current disposition:
    redelivery/idempotency evidence: first source route 36911277900, target/receiver
    36911342397, source projection 36911478182, second source route 36913373900,
    and second target/receiver 36913463403.
-9. Issue #121 remains open only for disposition of any remaining unacceptable
-   MVP-risk defects and the final human MVP acceptance decision.
+9. Issue #121 was the historical human MVP acceptance decision boundary.
 
-No local green check may substitute for the remaining human #121 decision. Historical 2.3.0/2.3.1/2.3.2 records remain
+No local green check may substitute for separate human acceptance. Current V5 closeout is governed by organization #77; no new REAL authority. DEF-0105 remains accepted-risk and rollback deny-only. Historical 2.3.0/2.3.1/2.3.2 records remain
 evidence, not current source execution instructions.

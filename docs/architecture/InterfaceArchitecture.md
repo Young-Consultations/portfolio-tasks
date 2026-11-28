@@ -35,10 +35,7 @@ exception is a contract.
 
 ## Recovered next-MVP interface profile
 
-V5.10 proposes source selection of published `ai-sdlc-v5.0.0`
-with unchanged payload `ai-sdlc-contract/v2`, subject to separate reviewed
-merge. Deployed V5 Runtime Preflight and REAL acceptance remain independent
-outstanding gates. This repository's disabled target retains immutable 2.3.2 target
+V5.10 adopted published `ai-sdlc-v5.0.0` with unchanged payload `ai-sdlc-contract/v2` through reviewed PR #177. Portfolio PR #177 adopted the immutable V5 source router; V5.12b accepted the specific controlled REAL delivery #178 and its terminal projection. V5.13 final owner acceptance remains pending. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). No additional REAL execution is authorized. This repository's disabled target retains immutable 2.3.2 target
 compatibility evidence whose schema/fixture baseline derives from
 `Young-Consultations/.github@e27b8a541afbd27b4be5606a19ffa43637ad312a`, as detailed in
 [`../requirements/Interface-OrganizationControlPlane.md`](../requirements/Interface-OrganizationControlPlane.md).
@@ -48,14 +45,11 @@ That target evidence is not the current source-routing release. Historical
 The router accepts required `task_payload`, explicitly supplied `execution_mode`, and
 `CODEX_ROUTER_TOKEN`. The target entry point is `workflow_dispatch` with exactly
 `execution_input_json` and `concurrency_group`. The separate receiver accepts
-`execution_result`, `source_issue`, and only `CODEX_RESULT_TOKEN`; journal-author trust is
-organization-owned immutable policy.
+`execution_result`, `source_issue`, and only `RESULT_WRITER_PRIVATE_KEY` on the V5 enabled path; the disabled portfolio target retains the historical `CODEX_RESULT_TOKEN` receiver interface. Journal-author trust is organization-owned immutable policy.
 
 Canonical field completeness is defined only by the three pinned closed schemas. Exact local
 copies support offline validation but do not transfer ownership. Only `status: approved` can cross
-router admission; `queued` is a post-admission projection. The source writes the canonical v2
-admission binding, the receiver validates and forwards through `repository_dispatch`, and the
-source independently validates before projecting a terminal result. Targets never call source
+router admission; `queued` is a post-admission projection. The organization router writes the canonical V5 admission binding on the source issue before dispatch. The receiver records the trusted receipt and forwards through `repository_dispatch`; the source independently validates trusted admission, exact receipt and V5 effect before projecting a terminal result. Queue and terminal projection reconcile obsolete labels without automatic closure; #176 is retired. Targets never call source
 projection directly.
 
 ## Event/result minimum contract
@@ -71,7 +65,7 @@ draft publication reference. Missing evidence is `not supplied`, never success.
 Payload `ai-sdlc-contract/v2`, the portfolio target's immutable 2.3.2 compatibility evidence,
 target workflow signature, exact schema/fixture blob identities, receiver boundary, and executable
 adapter files are bound by the non-recursive conformance pin. Source routing selects
-published `ai-sdlc-v5.0.0` only after this consumer migration. The
+published `ai-sdlc-v5.0.0` after accepted PR #177. The
 operator-owned missing-result reconciliation policy remains immutable-source
 bounded: legacy #159 admission 3.0.1 and reviewed 3.0.2/3.0.3/3.1.0/4.0.0
 predecessor admissions remain accepted, with 5.0.0 added to the explicit source

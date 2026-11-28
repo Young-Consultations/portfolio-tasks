@@ -58,13 +58,12 @@ Changes to Vision or Requirements update this matrix before architecture or impl
 ## Next-MVP decision status
 
 The v2 source, target, receiver, and conformance decisions are implemented with payload
-`ai-sdlc-contract/v2`. After the separately reviewed consumer migration,
+`ai-sdlc-contract/v2`. After the accepted PR #177 consumer migration,
 source routing selects published `ai-sdlc-v5.0.0` at immutable control-plane
 commit `3cce887fc393fa80ed8f79308ca9b9c7241ce622`. Its registered consulting target
 adapter `codex-adapter-v5.0.0` is immutable at
 `e4328a6ddde2da6e691b8127b01863b659a5537b`.
-This is source-pin selection and SIM compatibility, **not** verified deployed
-Runtime Preflight, REAL readiness, or new-identity REAL acceptance. The portfolio
+Source-pin selection and SIM alone do not establish live acceptance. Portfolio PR #177 adopted the immutable V5 source router; V5.12b accepted the specific controlled REAL delivery #178 and its terminal projection. V5.13 final owner acceptance remains pending. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). No additional REAL execution is authorized. Deployed preflight and immutable REAL readiness passed separately. The portfolio
 target remains disabled and retains immutable 2.3.2 target-compatibility evidence. The portfolio
 target report passes all 29 shared scenarios with all effects trapped, and immutable adapter tags
 and registry evidence remain published for the core targets.
@@ -88,8 +87,7 @@ target/receiver run 36911342397 produced one managed draft PR #82 and one
 source terminal projection in run 36911478182; unchanged reroute 36913373900
 and target run 36913463403 returned `duplicate-reused` for the same
 delivery/branch/PR before Codex with no second receiver/source visible effect.
-Issue #121 now owns only remaining defect disposition and the final human MVP
-acceptance decision.
+Issue #121 was the historical human MVP acceptance boundary. Current V5 final owner acceptance remains under organization #77.
 
 ## Next-MVP architecture trace
 
