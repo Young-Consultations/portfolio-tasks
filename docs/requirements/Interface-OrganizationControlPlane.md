@@ -66,13 +66,15 @@ Reusable workflow:
 | --- | --- | --- |
 | input | `execution_result` | Required canonical `execution-result/v2` JSON string. |
 | input | `source_issue` | Required `owner/repository#number` binding. |
-| secret | `RESULT_WRITER_PRIVATE_KEY` | Dedicated result-writer App private key, used by the receiver to mint a scoped installation token; not a target-held source-write token. |
+| secret | `RESULT_WRITER_PRIVATE_KEY` | Receiver input mapped from consulting repository secret `AI_SDLC_RESULT_WRITER_PRIVATE_KEY`; the receiver mints its own fresh scoped portfolio installation token. |
 | output | `accepted` | Receiver acceptance, never execution-success authority. |
 | output | `delivery_id` | Validated delivery identity. |
 | output | `correlation_id` | Validated correlation identity. |
 | output | `execution_status` | Canonical target outcome. |
 | output | `failure_category` | Safe failure category. |
 | output | `diagnostic_summary` | Sanitized diagnostic summary. |
+
+Before Codex, the trusted V5 consulting execute job separately mints a portfolio-tasks installation token from `AI_SDLC_RESULT_WRITER_PRIVATE_KEY`, scoped to `issues: write` and `contents: write`. The immutable credential preflight verifies App identity and source access, checks prior trusted terminal evidence, and probes forwarding; these bounded probes are not authority to forward actual terminal results. The report job passes the private key to the receiver using the input above, not the preflight token. Neither the private key nor either result-writer token is exposed to Codex. See the [immutable adapter credential preflight](https://github.com/Young-Consultations/consulting-playbook/blob/e4328a6ddde2da6e691b8127b01863b659a5537b/.github/workflows/codex-execute.yml#L119-L145).
 
 Trusted journal-author policy is immutable organization-owned configuration. A target MUST NOT
 define, inherit, or supply it. After validating schema, caller/target identity, the unique admission
@@ -89,7 +91,7 @@ organization's deployed Runtime Preflight independently verifies the
 actual `portfolio-tasks@main` router-job pin equals `ai-sdlc-v5.0.0`,
 the registered target, secret metadata and the result sender binding.
 Deployed V5 preflight 46104263898 passed separately after migration; recheck readiness before any future separately authorized REAL execution. The target never directly invokes source
-projection and never receives a portfolio result-write token.
+terminal projection or forwards an actual terminal result; its trusted preflight token is limited by governed policy to the prerequisite checks described above. Codex receives no portfolio result-write token.
 
 
 The source-owned missing-result reconciliation workflow loads the exact

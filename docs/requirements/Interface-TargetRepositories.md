@@ -4,7 +4,7 @@
 
 Every conforming target owns one `.github/workflows/codex-execute.yml` entry point. The
 organization router invokes it only after source approval and router admission. A target cannot
-approve portfolio work, bypass the router, change activation, or acquire source-system authority.
+approve portfolio work, bypass the router, change activation, or own source admission, terminal-result forwarding, projection, or lifecycle decisions. The trusted V5 consulting credential preflight may use the bounded result-writer installation token only for governed prerequisite probes; this is not model or source lifecycle authority.
 This separation still applies when `portfolio-tasks` is both source owner and selected target.
 
 For the disabled portfolio target, the historical compatibility baseline below remains frozen. The enabled consulting adapter has its own immutable V5 registry-bound conformance evidence; see the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md).
@@ -57,7 +57,7 @@ A routed request repeats all immutable local checks. It MUST NOT recreate or alt
 - Validate the candidate before committing. Publish no more than one branch and draft PR. Never
   self-approve, mark ready, merge, release, deploy, or perform production operations.
 - Emit an exact canonical result for success and every safe failure category.
-- Send only `execution_result`, `source_issue`, and the immutable receiver's required credential: `RESULT_WRITER_PRIVATE_KEY` for the enabled V5 consulting path, `CODEX_RESULT_TOKEN` for the disabled historical portfolio target. Never supply journal trust policy or a portfolio projection token.
+- Send only `execution_result`, `source_issue`, and the immutable receiver's required credential: `RESULT_WRITER_PRIVATE_KEY` (mapped from `AI_SDLC_RESULT_WRITER_PRIVATE_KEY`) for the enabled V5 consulting path, `CODEX_RESULT_TOKEN` for the disabled historical portfolio target. Never supply journal trust policy or a preflight/portfolio projection token to the receiver. See the [organization control-plane interface](Interface-OrganizationControlPlane.md#result-receiver) for the separate trusted preflight and receiver credential boundaries.
 
 ## Deterministic conformance
 
