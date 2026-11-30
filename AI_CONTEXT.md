@@ -133,12 +133,11 @@ sources.
   code, workflows, schemas, tests, fixtures, packages, and examples. Git history is the recovery
   mechanism for removed implementation and historical behavior.
 - The repository must converge on **one supported MVP contract and one active implementation path
-  for each responsibility**. Following this separately reviewed source
+  for each responsibility**. Following accepted PR #177 source
   migration, the one source-routing baseline selects payload
   `ai-sdlc-contract/v2` through published and attested organization control-plane
   release `ai-sdlc-v5.0.0`. The immutable tag resolves to
-  `3cce887fc393fa80ed8f79308ca9b9c7241ce622`. This pin change is **not** proof of deployed preflight
-  or REAL acceptance and requires separate merge authorization.
+  `3cce887fc393fa80ed8f79308ca9b9c7241ce622`. The pin alone is not proof of readiness. Separate deployed and REAL acceptance evidence is recorded in the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md).
   Historical 2.3.2 compatibility evidence for this repository's
   disabled target adapter remains immutable and derives from corrected recovery commit
   `Young-Consultations/.github@e27b8a541afbd27b4be5606a19ffa43637ad312a`.
@@ -222,8 +221,7 @@ Before removing or replacing an artifact, the implementing agent must:
 
 - The temporary [v5 maintenance verification exception](docs/releases/v5-maintenance-smoke.md) is retired by V5.10; preserve issue #176 evidence and deny its admission, projection and reconciliation. Normal label-only approval remains the production source authority.
 
-No material contradiction among approved repository-owned next-MVP sources was identified. Preserve
-these statuses and gaps rather than inventing solutions:
+Preserve approved requirement and architecture statuses and gaps; reconcile current operational guidance without inventing solutions:
 
 - [ADR.md](docs/architecture/ADR.md) remains **Proposed normative architecture**, not approved.
 - The portfolio adapter has complete accepted `TC-MVP-CI-001` evidence: 29 scenarios pass, 22
@@ -233,17 +231,14 @@ these statuses and gaps rather than inventing solutions:
 - Current target activation is mutable organization control-plane state. The reviewed organization
   state enables only `Young-Consultations/consulting-playbook`; this repository's target remains
   disabled and this repository neither changes nor bypasses activation.
-- Published `ai-sdlc-v5.0.0` is the proposed source router after this
-  reviewed migration. The registry selects `codex-adapter-v5.0.0` at
-  `e4328a6ddde2da6e691b8127b01863b659a5537b`. Deployed Runtime Preflight must independently
-  verify the actual production router pin after merge; no V5 REAL acceptance
-  or paid execution is authorized here. Historical 3.0.3 preflight runs
+- Published `ai-sdlc-v5.0.0` is the adopted source router after the reviewed PR #177 migration. The registry selects `codex-adapter-v5.0.0` at
+  `e4328a6ddde2da6e691b8127b01863b659a5537b`. Deployed Runtime Preflight and immutable REAL readiness passed separately; V5.12b accepted #178, not standing paid authority. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). Historical 3.0.3 preflight runs
   36867504568 and 36867939797 and the 4.0.0 baseline remain historical evidence.
   Rollback remains deny-only: no reviewed safe candidate or REAL resume.
   Fresh issue #154 remains initial-live-path evidence; issue #156 exposed the
   result-writer identity defect; issue #159 exposed DEF-0073 and then DEF-0086
-  while preserving its original trusted 3.0.1 admission. Fresh REAL acceptance
-  is now complete: source route 36911277900, target/receiver run 36911342397,
+  while preserving its original trusted 3.0.1 admission. Historical 3.0.3 REAL acceptance
+  completed: source route 36911277900, target/receiver run 36911342397,
   and source projection 36911478182 produced one managed draft PR #82; unchanged
   reroute 36913373900 and target run 36913463403 returned `duplicate-reused`
   for the same delivery/branch/PR before Codex, with no second receiver or

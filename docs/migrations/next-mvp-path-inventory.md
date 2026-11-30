@@ -1,5 +1,7 @@
 # Next-MVP implementation-path inventory
 
+**Historical issue #135 inventory only.** The following dispositions describe the 2.3.2 recovery stage, not current routing or admission authority. Portfolio PR #177 adopted the immutable V5 source router; V5.12b accepted the specific controlled REAL delivery #178 and its terminal projection. V5.13 final owner acceptance remains pending. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). No additional REAL execution is authorized. The router now owns admission; preserve the original record below without following obsolete execution guidance.
+
 This inventory records the issue 135 reconciliation against the approved requirements and recovery
 baseline. Git history, rather than active aliases, preserves removed blueprints.
 

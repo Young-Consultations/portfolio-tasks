@@ -45,19 +45,21 @@ scope by repository/operation/environment, rotate and revoke, prevent fork/untru
 exposure, and audit use. Portfolio, projection, router consumer and local target identities should
 be distinct.
 
-The recovered target separates credentials by effect:
+The V5 enabled consulting path separates credentials by effect. The disabled portfolio target retains its immutable historical 2.3.2 credential interface; this table does not authorize migration or activation.
 
 | Boundary | Credential/policy | Prohibited authority |
 | --- | --- | --- |
 | source → router | `CODEX_ROUTER_TOKEN` plus caller `actions: read` | no target publication or result projection |
 | target AI runtime | `OPENAI_API_KEY` | no push, PR, receiver, source, merge, release, or deploy |
 | target publication adapter | `TARGET_PUBLICATION_TOKEN` | no AI or result/source authority; draft only |
-| target → receiver | `CODEX_RESULT_TOKEN` | no target publication, merge, release, or deploy |
+| trusted target credential preflight (V5 consulting) | `AI_SDLC_RESULT_WRITER_PRIVATE_KEY` mints a short-lived portfolio-tasks App installation token scoped to `issues: write` and `contents: write` | bounded identity, source-access, prior-result and forwarding probes only; no model access, terminal-result forwarding, approval, or target publication |
+| target report → receiver (V5 consulting) | repository secret `AI_SDLC_RESULT_WRITER_PRIVATE_KEY` passed as receiver input `RESULT_WRITER_PRIVATE_KEY`; receiver mints its own fresh scoped token | no model access, target publication, merge, release, or deploy |
+| disabled portfolio target (historical 2.3.2) | `CODEX_RESULT_TOKEN` | historical result-only boundary; not the V5 credential |
 | receiver journal trust | immutable organization policy | target cannot define or supply authors |
-| receiver → source | authenticated `repository_dispatch` identity | no target-controlled source token |
+| receiver → source | receiver-minted scoped installation token and authenticated `repository_dispatch` identity | no target-supplied forwarding token or direct target source projection |
 
 The source accepts only the exact two-field receiver dispatch shape, validates the canonical result
-again, requires the admitted delivery binding on the issue, and quarantines divergent replay.
+again, requires the trusted router admission and exact receiver receipt/effect on the issue, and fails closed on divergent replay without untrusted-label mutation. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md).
 
 ## Threat considerations
 
