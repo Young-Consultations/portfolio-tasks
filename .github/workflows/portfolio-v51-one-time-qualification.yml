@@ -1,0 +1,69 @@
+name: One-time V5.1 portfolio qualification
+on:
+  push:
+    branches: [review/v51-portfolio-ci-20261221-once]
+permissions:
+  contents: read
+jobs:
+  portfolio-qualification:
+    if: github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Verify source and provision existing CI dependencies
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "$(git rev-parse HEAD^)" = fa02a562edf643e1b7046e84e3bebe5dcf5746cf
+          test "$GITHUB_REF" = refs/heads/review/v51-portfolio-ci-20261221-once
+          test "$(git status --porcelain)" = ""
+          rm .github/workflows/portfolio-v51-one-time-qualification.yml
+          git add -A
+          test "$(git write-tree)" = b0c7c3a09ba4a6b1b11a6d3038ccd9958ea6a3a1
+          test "$(git diff --cached --name-only HEAD^ | wc -l)" -eq 7
+          echo PORTFOLIO_EXACT_RAW_TREE_PASS
+          python -m pip --isolated install --disable-pip-version-check --no-cache-dir 'jsonschema[format]>=4.23' 'mypy>=1.10' 'pytest>=8' 'ruff>=0.5' 'PyYAML>=6' 'types-jsonschema>=4.23'
+          python -m pip check
+          python -m pip freeze
+      - name: Format and qualify changed portfolio source without network or credentials
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test "$(git write-tree)" = b0c7c3a09ba4a6b1b11a6d3038ccd9958ea6a3a1
+          SAFE_HOME="$(mktemp -d)"
+          trap 'rm -rf -- "$SAFE_HOME"' EXIT
+          PY="$(command -v python)"
+          isolated() {
+            sudo -- /usr/bin/unshare --net -- /usr/bin/setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups -- /usr/bin/env -i HOME="$SAFE_HOME" PATH="$PATH" LANG=C.UTF-8 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_INDEX=1 GIT_TERMINAL_PROMPT=0 "$PY" -B -s "$@"
+          }
+          isolated -c 'import os,socket,sys; assert sys.version_info[:2] == (3,12) and os.geteuid()!=0 and not any("TOKEN" in k or "SECRET" in k or "API_KEY" in k for k in os.environ); assert {n for _,n in socket.if_nameindex()} == {"lo"}'
+          changed=(portfolio_tasks/terminal_projection.py portfolio_tasks/reconciliation.py tests/test_workflow_contract.py tests/test_terminal_projection.py tests/test_reconciliation.py)
+          isolated -m ruff format --no-cache "${changed[@]}"
+          python - <<'PY'
+          import subprocess
+          expected={"portfolio_tasks/terminal_projection.py","portfolio_tasks/reconciliation.py","tests/test_workflow_contract.py","tests/test_terminal_projection.py","tests/test_reconciliation.py"}
+          observed=set(subprocess.check_output(["git","diff","--name-only"],text=True).splitlines())
+          assert observed <= expected
+          PY
+          echo PORTFOLIO_FORMAT_DELTA_BEGIN
+          git diff --binary | base64 -w 76
+          echo PORTFOLIO_FORMAT_DELTA_END
+          git add -A
+          test "$(git diff --cached --name-only HEAD^ | wc -l)" -eq 7
+          formatted="$(git write-tree)"
+          echo "PORTFOLIO_FORMATTED_TREE=$formatted"
+          isolated -m ruff check --no-cache "${changed[@]}"
+          isolated -m ruff format --check --no-cache "${changed[@]}"
+          isolated -m mypy --cache-dir "$SAFE_HOME/mypy" portfolio_tasks
+          isolated -m pytest -q -p no:cacheprovider tests/test_workflow_contract.py tests/test_terminal_projection.py tests/test_reconciliation.py
+          git diff --exit-code --quiet
+          test "$(git write-tree)" = "$formatted"
+          test -z "$(git ls-files --others --exclude-standard)"
+          echo PORTFOLIO_FOCUSED_CI_PASS

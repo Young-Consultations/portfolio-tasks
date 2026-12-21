@@ -44,6 +44,11 @@ _V5_RELEASE = "ai-sdlc-v5.0.0"
 _V5_TARGET = "Young-Consultations/consulting-playbook"
 _V5_ADAPTER_REF = "codex-adapter-v5.0.0"
 _V5_ADAPTER_SHA = "e4328a6ddde2da6e691b8127b01863b659a5537b"
+_V51_RELEASE = "ai-sdlc-v5.1.0"
+_V51_ADAPTERS = {
+    "Young-Consultations/consulting-playbook": ("codex-adapter-v5.1.0", "aa31cbc346dd473b32f8fce6d7a92162ad7ae616"),
+    "Young-Consultations/slugger": ("codex-adapter-v5.1.0", "24ddbbded873b23b32fdd3066b888f54f0eff1e0"),
+}
 _RETIRED_SMOKE_SOURCE = "Young-Consultations/portfolio-tasks#176"
 _RETIRED_SMOKE_MARKER = "ai-sdlc-v5-smoke-reservation:v2"
 
@@ -135,6 +140,8 @@ def admission_binding(
         and binding["target_repository"] != _V5_TARGET
     ):
         raise ReconciliationError("v5 admission does not bind the registered consulting target")
+    if binding["control_plane_release"] == _V51_RELEASE and binding["target_repository"] not in _V51_ADAPTERS:
+        raise ReconciliationError("v5.1 admission does not bind a reviewed target")
     return binding
 
 
@@ -217,7 +224,8 @@ def decide_missing_result_reconciliation(
     if _has_terminal_result(comments, delivery_id):
         raise ReconciliationError("delivery already has a receiver-validated terminal result")
 
-    v5 = binding["control_plane_release"] == _V5_RELEASE
+    release = binding["control_plane_release"]
+    v5 = release in {_V5_RELEASE, _V51_RELEASE}
     if v5:
         if not trusted_result_authors or not isinstance(comments, list):
             raise ReconciliationError("v5 result trust or comments unavailable")
@@ -245,8 +253,10 @@ def decide_missing_result_reconciliation(
     adapter_ref = target_run.get("head_branch")
     if not isinstance(adapter_ref, str) or _ADAPTER_REF.fullmatch(adapter_ref) is None:
         raise ReconciliationError("target workflow run does not use an immutable adapter release")
-    if v5 and (adapter_ref != _V5_ADAPTER_REF or target_run.get("head_sha") != _V5_ADAPTER_SHA):
+    if release == _V5_RELEASE and (adapter_ref != _V5_ADAPTER_REF or target_run.get("head_sha") != _V5_ADAPTER_SHA):
         raise ReconciliationError("v5 target run is not the exact immutable consulting adapter")
+    if release == _V51_RELEASE and (adapter_ref, target_run.get("head_sha")) != _V51_ADAPTERS[target]:
+        raise ReconciliationError("v5.1 target run is not the exact immutable reviewed adapter")
     if target_run.get("event") != "workflow_dispatch" or target_run.get("status") != "completed":
         raise ReconciliationError("target workflow run is not a completed admitted dispatch")
     conclusion = target_run.get("conclusion")
