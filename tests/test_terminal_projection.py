@@ -35,7 +35,7 @@ def comment(kind, value, author):
     }
 
 
-def fixture(status="failed", release="ai-sdlc-v5.0.0"):
+def fixture(status="failed", release="ai-sdlc-v5.0.0", target=TARGET):
     fields = {
         "Project": "test",
         "Priority": "P2",
@@ -43,7 +43,7 @@ def fixture(status="failed", release="ai-sdlc-v5.0.0"):
         "Parallel-safe": "no",
         "Risk": "low",
         "Estimated scope": "small",
-        "Target repository": TARGET,
+        "Target repository": target,
         "Execution mode": "implement",
         "Executor": "codex",
         "Dependency issue references": "None",
@@ -61,15 +61,15 @@ def fixture(status="failed", release="ai-sdlc-v5.0.0"):
         "contract_version": CONTRACT,
         "delivery_id": identity,
         "correlation_id": identity,
-        "target_repository": TARGET,
+        "target_repository": target,
     }
     managed = status in {"draft-pr-created", "duplicate-reused"}
     result = {
         **binding,
         "execution_status": status,
         "branch_name": "codex/example" if managed else None,
-        "pull_request_url": "https://github.com/" + TARGET + "/pull/1" if managed else None,
-        "workflow_url": "https://github.com/" + TARGET + "/actions/runs/1",
+        "pull_request_url": "https://github.com/" + target + "/pull/1" if managed else None,
+        "workflow_url": "https://github.com/" + target + "/actions/runs/1",
         "validation_result": "passed",
         "test_result": "passed",
         "failure_category": "codex-runtime" if status == "failed" else "none",
@@ -96,7 +96,9 @@ def fixture(status="failed", release="ai-sdlc-v5.0.0"):
         **binding,
         "source_issue": SOURCE,
         "result_sha256": digest(result),
-        "effect_sha256": digest(effect) if release == "ai-sdlc-v5.0.0" else "a" * 64,
+        "effect_sha256": digest(effect)
+        if release in {"ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0"}
+        else "a" * 64,
         "effect_class": effect_class,
     }
     return (
@@ -152,7 +154,9 @@ def trap_external_effects():
         connect.assert_not_called()
 
 
-@pytest.mark.parametrize("release", ["ai-sdlc-v3.0.3", "ai-sdlc-v4.0.0", "ai-sdlc-v5.0.0"])
+@pytest.mark.parametrize(
+    "release", ["ai-sdlc-v3.0.3", "ai-sdlc-v4.0.0", "ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0"]
+)
 @pytest.mark.parametrize("status", sorted(TERMINAL_STATUSES))
 def test_all_terminal_outcomes_clear_queue_not_accept_task(status, release):
     issue, identity, result, comments = fixture(status, release)
@@ -258,7 +262,9 @@ def test_unsafe_evidence_denied(fault):
     assert not api.effects
 
 
-@pytest.mark.parametrize("release", ["ai-sdlc-v3.0.3", "ai-sdlc-v4.0.0", "ai-sdlc-v5.0.0"])
+@pytest.mark.parametrize(
+    "release", ["ai-sdlc-v3.0.3", "ai-sdlc-v4.0.0", "ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0"]
+)
 def test_historical_plan_is_read_only_and_requires_forwarding(release):
     issue, identity, result, comments = fixture(release=release)
     comments.append({"body": projection_body(result), "user": {"login": "github-actions[bot]"}})
@@ -375,8 +381,18 @@ def test_queued_retry_requires_active_state_and_unchanged_revision():
 
 @pytest.mark.parametrize("status", ["draft-pr-created", "duplicate-reused", "failed", "verified"])
 @pytest.mark.parametrize("fault", ["effect_class", "effect_sha256"])
-def test_v5_matching_but_false_effect_receipt_and_forward_are_denied(status, fault):
-    issue, identity, result, comments = fixture(status)
+@pytest.mark.parametrize(
+    "release,target",
+    [
+        ("ai-sdlc-v5.0.0", TARGET),
+        ("ai-sdlc-v5.1.0", TARGET),
+        ("ai-sdlc-v5.1.0", "Young-Consultations/slugger"),
+    ],
+)
+def test_v5_matching_but_false_effect_receipt_and_forward_are_denied(
+    status, fault, release, target
+):
+    issue, identity, result, comments = fixture(status, release, target)
     for i, kind in ((1, "result-receipt"), (2, "result-forwarded")):
         value = json.loads(comments[i]["body"].split(":v2 ", 1)[1][:-4])
         value[fault] = "b" * 64 if fault == "effect_sha256" else "false-effect"
@@ -387,9 +403,17 @@ def test_v5_matching_but_false_effect_receipt_and_forward_are_denied(status, fau
     assert not api.effects
 
 
-def test_v5_managed_draft_equivalence_does_not_replace_exact_result_receipt():
-    issue, identity, result, comments = fixture("draft-pr-created")
-    _, _, duplicate, duplicate_comments = fixture("duplicate-reused")
+@pytest.mark.parametrize(
+    "release,target",
+    [
+        ("ai-sdlc-v5.0.0", TARGET),
+        ("ai-sdlc-v5.1.0", TARGET),
+        ("ai-sdlc-v5.1.0", "Young-Consultations/slugger"),
+    ],
+)
+def test_v5_managed_draft_equivalence_does_not_replace_exact_result_receipt(release, target):
+    issue, identity, result, comments = fixture("draft-pr-created", release, target)
+    _, _, duplicate, duplicate_comments = fixture("duplicate-reused", release, target)
     receipt = json.loads(comments[1]["body"].split(":v2 ", 1)[1][:-4])
     other_receipt = json.loads(duplicate_comments[1]["body"].split(":v2 ", 1)[1][:-4])
     assert receipt["effect_class"] == other_receipt["effect_class"] == "managed-draft"
@@ -419,16 +443,22 @@ def test_retired_smoke_cannot_be_processed(mode, retired):
     assert not api.effects
 
 
-def test_v5_trust_read_uses_exact_commit_not_tag_or_main():
-    _, _, _, comments = fixture()
+@pytest.mark.parametrize(
+    "release,sha",
+    [
+        ("ai-sdlc-v5.0.0", "3cce887fc393fa80ed8f79308ca9b9c7241ce622"),
+        ("ai-sdlc-v5.1.0", "cc86d370e9db713f804bac6902fb4597f2f3e592"),
+    ],
+)
+def test_v5_trust_read_uses_exact_commit_not_tag_or_main(release, sha):
+    _, _, _, comments = fixture(release=release)
     api = GitHub("42")
     with patch.object(api, "api", return_value=TRUST) as read:
         assert api.trust(comments) == TRUST
     read.assert_called_once_with(
         "-H",
         "Accept: application/vnd.github.raw+json",
-        "repos/Young-Consultations/.github/contents/config/codex-result-trust.json"
-        "?ref=3cce887fc393fa80ed8f79308ca9b9c7241ce622",
+        "repos/Young-Consultations/.github/contents/config/codex-result-trust.json?ref=" + sha,
     )
 
 
@@ -452,3 +482,25 @@ def test_v5_effect_matches_immutable_receiver_known_verify_vector():
         "effect_sha256": "24315715feb466a11d09cc7e56d13d850e37b11a023de5b7d1d106cab9f28110",
     }
     verify_v5_effect([comment("result-receipt", receipt, WRITER)], result)
+
+
+@pytest.mark.parametrize("status", sorted(TERMINAL_STATUSES))
+def test_v51_slugger_exact_terminal_receipt_and_replay(status):
+    issue, identity, result, comments = fixture(
+        status, "ai-sdlc-v5.1.0", "Young-Consultations/slugger"
+    )
+    api = Fake(issue, comments)
+    assert apply(api, SOURCE, identity, "result", result)["terminal"] == status
+    assert api.effects == ["comment", "remove"]
+    apply(api, SOURCE, identity, "result", result)
+    assert api.effects == ["comment", "remove"]
+
+
+def test_v51_unreviewed_target_denied_even_with_matching_receipt():
+    issue, identity, result, comments = fixture(
+        "verified", "ai-sdlc-v5.1.0", "Young-Consultations/portfolio-tasks"
+    )
+    api = Fake(issue, comments)
+    with pytest.raises(LifecycleError, match="unreviewed v5.1 target"):
+        apply(api, SOURCE, identity, "result", result)
+    assert not api.effects

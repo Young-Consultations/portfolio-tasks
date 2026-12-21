@@ -22,6 +22,7 @@ ACCEPTED_CONTROL_PLANE_RELEASES = frozenset(
         "ai-sdlc-v3.1.0",
         "ai-sdlc-v4.0.0",
         "ai-sdlc-v5.0.0",
+        "ai-sdlc-v5.1.0",
     }
 )
 TRUSTED_ADMISSION_AUTHORS = frozenset({"mightyjoe909"})
@@ -322,6 +323,76 @@ def test_v5_recovery_denies_other_target_before_target_lookup():
         control_plane_release="ai-sdlc-v5.0.0", target_repository="Young-Consultations/slugger"
     )
     with pytest.raises(ReconciliationError, match="registered consulting target"):
+        admission_binding(
+            values,
+            source_issue=SOURCE,
+            delivery_id=DELIVERY,
+            trusted_admission_authors=TRUSTED_ADMISSION_AUTHORS,
+            accepted_control_plane_releases=ACCEPTED_CONTROL_PLANE_RELEASES,
+        )
+
+
+V51_EXPECTED_TARGETS = [
+    (
+        "Young-Consultations/consulting-playbook",
+        "codex-adapter-v5.1.0",
+        "aa31cbc346dd473b32f8fce6d7a92162ad7ae616",
+    ),
+    (
+        "Young-Consultations/slugger",
+        "codex-adapter-v5.1.0",
+        "24ddbbded873b23b32fdd3066b888f54f0eff1e0",
+    ),
+]
+
+
+@pytest.mark.parametrize("target,ref,sha", V51_EXPECTED_TARGETS)
+def test_v51_exact_immutable_target_recovery(target, ref, sha):
+    values = comments(control_plane_release="ai-sdlc-v5.1.0", target_repository=target)
+    run = target_run(
+        head_branch=ref,
+        head_sha=sha,
+        repository={"full_name": target},
+        html_url=f"https://github.com/{target}/actions/runs/36441714913",
+    )
+    log = target_log(target_repository=target)
+    decision = decide(comment_values=values, run=run, run_log=log)
+    assert decision.action == "apply" and decision.target_repository == target
+    assert (
+        "reconciliation-required" in decision.marker
+        and "ai-sdlc-source-result" not in decision.comment
+    )
+    repeated = decide(
+        comment_values=comments(
+            decision.comment, control_plane_release="ai-sdlc-v5.1.0", target_repository=target
+        ),
+        run=run,
+        run_log=log,
+    )
+    assert repeated.action == "no-op"
+    other = next(item for item in V51_EXPECTED_TARGETS if item[0] != target)
+    for bad in (
+        {"head_branch": "codex-adapter-v5.0.0"},
+        {"head_sha": "a" * 40},
+        {"head_sha": None},
+        {"head_branch": other[1], "head_sha": other[2]},
+    ):
+        with pytest.raises(ReconciliationError, match="exact immutable reviewed adapter"):
+            decide(comment_values=values, run={**run, **bad}, run_log=log)
+    for kind in ("result-receipt", "result-forwarded"):
+        marked = values + [
+            marker_comment(f"<!-- ai-sdlc-{kind}:v2 {{}} -->", "synthetic-result-writer")
+        ]
+        with pytest.raises(ReconciliationError, match="terminal evidence awaits projection"):
+            decide(comment_values=marked, run=run, run_log=log)
+
+
+def test_v51_unknown_target_denied_before_lookup():
+    values = comments(
+        control_plane_release="ai-sdlc-v5.1.0",
+        target_repository="Young-Consultations/portfolio-tasks",
+    )
+    with pytest.raises(ReconciliationError, match="does not bind a reviewed target"):
         admission_binding(
             values,
             source_issue=SOURCE,
