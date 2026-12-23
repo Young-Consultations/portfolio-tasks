@@ -29,6 +29,7 @@ TRUST = {
     "ai-sdlc-v4.0.0": "6e51f058bf828b0732cb1b773ba1835acaa1d5cd",
     "ai-sdlc-v5.0.0": "3cce887fc393fa80ed8f79308ca9b9c7241ce622",
     "ai-sdlc-v5.1.0": "cc86d370e9db713f804bac6902fb4597f2f3e592",
+    "ai-sdlc-v5.1.1": "c026690af4f83e29ccb546af46e5b7b2d0872b81",
 }
 SOURCE_AUTHOR = "github-actions[bot]"
 RETIRED_SMOKE_SOURCE = REPOSITORY + "#176"
@@ -258,8 +259,12 @@ def decide(
         and binding.get("control_plane_release") in TRUST,
         "untrusted admission or binding mismatch",
     )
-    v5 = binding.get("control_plane_release") in {"ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0"}
-    if binding.get("control_plane_release") == "ai-sdlc-v5.1.0":
+    v5 = binding.get("control_plane_release") in {
+        "ai-sdlc-v5.0.0",
+        "ai-sdlc-v5.1.0",
+        "ai-sdlc-v5.1.1",
+    }
+    if binding.get("control_plane_release") in {"ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"}:
         require(
             binding.get("target_repository")
             in {"Young-Consultations/consulting-playbook", "Young-Consultations/slugger"},
