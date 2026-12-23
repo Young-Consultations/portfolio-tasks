@@ -25,9 +25,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TRUST_POLICY_RELEASE: ai-sdlc-v5.1.1
-  TRUST_POLICY_SHA: c026690af4f83e29ccb546af46e5b7b2d0872b81
-  ACCEPTED_CONTROL_PLANE_RELEASES_JSON: '["ai-sdlc-v3.0.1","ai-sdlc-v3.0.2","ai-sdlc-v3.0.3","ai-sdlc-v3.1.0","ai-sdlc-v4.0.0","ai-sdlc-v5.0.0","ai-sdlc-v5.1.0","ai-sdlc-v5.1.1"]'
+  TRUST_POLICY_RELEASE: ai-sdlc-v5.1.2
+  TRUST_POLICY_SHA: 218229b9c330af45d4bfe27764d2fe8d624d8f0b
+  ACCEPTED_CONTROL_PLANE_RELEASES_JSON: '["ai-sdlc-v3.0.1","ai-sdlc-v3.0.2","ai-sdlc-v3.0.3","ai-sdlc-v3.1.0","ai-sdlc-v4.0.0","ai-sdlc-v5.0.0","ai-sdlc-v5.1.0","ai-sdlc-v5.1.1","ai-sdlc-v5.1.2"]'
 
 jobs:
   reconcile:
