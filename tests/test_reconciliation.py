@@ -23,6 +23,7 @@ ACCEPTED_CONTROL_PLANE_RELEASES = frozenset(
         "ai-sdlc-v4.0.0",
         "ai-sdlc-v5.0.0",
         "ai-sdlc-v5.1.0",
+        "ai-sdlc-v5.1.1",
     }
 )
 TRUSTED_ADMISSION_AUTHORS = frozenset({"mightyjoe909"})
@@ -345,10 +346,28 @@ V51_EXPECTED_TARGETS = [
     ),
 ]
 
+V511_EXPECTED_TARGETS = [
+    (
+        "Young-Consultations/consulting-playbook",
+        "codex-adapter-v5.1.1",
+        "dca87987644d0128518a6e6a25e3ec384135e34a",
+    ),
+    (
+        "Young-Consultations/slugger",
+        "codex-adapter-v5.1.1",
+        "133a06106acfce58c889f664a9223513e07ad0ab",
+    ),
+]
 
-@pytest.mark.parametrize("target,ref,sha", V51_EXPECTED_TARGETS)
-def test_v51_exact_immutable_target_recovery(target, ref, sha):
-    values = comments(control_plane_release="ai-sdlc-v5.1.0", target_repository=target)
+
+@pytest.mark.parametrize(
+    "release,targets",
+    [("ai-sdlc-v5.1.0", V51_EXPECTED_TARGETS), ("ai-sdlc-v5.1.1", V511_EXPECTED_TARGETS)],
+)
+@pytest.mark.parametrize("target_index", [0, 1])
+def test_v51_exact_immutable_target_recovery(release, targets, target_index):
+    target, ref, sha = targets[target_index]
+    values = comments(control_plane_release=release, target_repository=target)
     run = target_run(
         head_branch=ref,
         head_sha=sha,
@@ -364,18 +383,21 @@ def test_v51_exact_immutable_target_recovery(target, ref, sha):
     )
     repeated = decide(
         comment_values=comments(
-            decision.comment, control_plane_release="ai-sdlc-v5.1.0", target_repository=target
+            decision.comment, control_plane_release=release, target_repository=target
         ),
         run=run,
         run_log=log,
     )
     assert repeated.action == "no-op"
-    other = next(item for item in V51_EXPECTED_TARGETS if item[0] != target)
+    other = next(item for item in targets if item[0] != target)
+    previous = V51_EXPECTED_TARGETS if release == "ai-sdlc-v5.1.1" else V511_EXPECTED_TARGETS
+    wrong_release = next(item for item in previous if item[0] == target)
     for bad in (
         {"head_branch": "codex-adapter-v5.0.0"},
         {"head_sha": "a" * 40},
         {"head_sha": None},
         {"head_branch": other[1], "head_sha": other[2]},
+        {"head_branch": wrong_release[1], "head_sha": wrong_release[2]},
     ):
         with pytest.raises(ReconciliationError, match="exact immutable reviewed adapter"):
             decide(comment_values=values, run={**run, **bad}, run_log=log)
@@ -387,9 +409,10 @@ def test_v51_exact_immutable_target_recovery(target, ref, sha):
             decide(comment_values=marked, run=run, run_log=log)
 
 
-def test_v51_unknown_target_denied_before_lookup():
+@pytest.mark.parametrize("release", ["ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"])
+def test_v51_unknown_target_denied_before_lookup(release):
     values = comments(
-        control_plane_release="ai-sdlc-v5.1.0",
+        control_plane_release=release,
         target_repository="Young-Consultations/portfolio-tasks",
     )
     with pytest.raises(ReconciliationError, match="does not bind a reviewed target"):
