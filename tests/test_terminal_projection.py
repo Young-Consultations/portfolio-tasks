@@ -97,7 +97,7 @@ def fixture(status="failed", release="ai-sdlc-v5.0.0", target=TARGET):
         "source_issue": SOURCE,
         "result_sha256": digest(result),
         "effect_sha256": digest(effect)
-        if release in {"ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"}
+        if release in {"ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1", "ai-sdlc-v5.1.2"}
         else "a" * 64,
         "effect_class": effect_class,
     }
@@ -156,7 +156,14 @@ def trap_external_effects():
 
 @pytest.mark.parametrize(
     "release",
-    ["ai-sdlc-v3.0.3", "ai-sdlc-v4.0.0", "ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"],
+    [
+        "ai-sdlc-v3.0.3",
+        "ai-sdlc-v4.0.0",
+        "ai-sdlc-v5.0.0",
+        "ai-sdlc-v5.1.0",
+        "ai-sdlc-v5.1.1",
+        "ai-sdlc-v5.1.2",
+    ],
 )
 @pytest.mark.parametrize("status", sorted(TERMINAL_STATUSES))
 def test_all_terminal_outcomes_clear_queue_not_accept_task(status, release):
@@ -265,7 +272,14 @@ def test_unsafe_evidence_denied(fault):
 
 @pytest.mark.parametrize(
     "release",
-    ["ai-sdlc-v3.0.3", "ai-sdlc-v4.0.0", "ai-sdlc-v5.0.0", "ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"],
+    [
+        "ai-sdlc-v3.0.3",
+        "ai-sdlc-v4.0.0",
+        "ai-sdlc-v5.0.0",
+        "ai-sdlc-v5.1.0",
+        "ai-sdlc-v5.1.1",
+        "ai-sdlc-v5.1.2",
+    ],
 )
 def test_historical_plan_is_read_only_and_requires_forwarding(release):
     issue, identity, result, comments = fixture(release=release)
@@ -391,6 +405,8 @@ def test_queued_retry_requires_active_state_and_unchanged_revision():
         ("ai-sdlc-v5.1.0", "Young-Consultations/slugger"),
         ("ai-sdlc-v5.1.1", TARGET),
         ("ai-sdlc-v5.1.1", "Young-Consultations/slugger"),
+        ("ai-sdlc-v5.1.2", TARGET),
+        ("ai-sdlc-v5.1.2", "Young-Consultations/slugger"),
     ],
 )
 def test_v5_matching_but_false_effect_receipt_and_forward_are_denied(
@@ -415,6 +431,8 @@ def test_v5_matching_but_false_effect_receipt_and_forward_are_denied(
         ("ai-sdlc-v5.1.0", "Young-Consultations/slugger"),
         ("ai-sdlc-v5.1.1", TARGET),
         ("ai-sdlc-v5.1.1", "Young-Consultations/slugger"),
+        ("ai-sdlc-v5.1.2", TARGET),
+        ("ai-sdlc-v5.1.2", "Young-Consultations/slugger"),
     ],
 )
 def test_v5_managed_draft_equivalence_does_not_replace_exact_result_receipt(release, target):
@@ -455,6 +473,7 @@ def test_retired_smoke_cannot_be_processed(mode, retired):
         ("ai-sdlc-v5.0.0", "3cce887fc393fa80ed8f79308ca9b9c7241ce622"),
         ("ai-sdlc-v5.1.0", "cc86d370e9db713f804bac6902fb4597f2f3e592"),
         ("ai-sdlc-v5.1.1", "c026690af4f83e29ccb546af46e5b7b2d0872b81"),
+        ("ai-sdlc-v5.1.2", "218229b9c330af45d4bfe27764d2fe8d624d8f0b"),
     ],
 )
 def test_v5_trust_read_uses_exact_commit_not_tag_or_main(release, sha):
@@ -492,7 +511,7 @@ def test_v5_effect_matches_immutable_receiver_known_verify_vector():
 
 
 @pytest.mark.parametrize("status", sorted(TERMINAL_STATUSES))
-@pytest.mark.parametrize("release", ["ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"])
+@pytest.mark.parametrize("release", ["ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1", "ai-sdlc-v5.1.2"])
 def test_v51_slugger_exact_terminal_receipt_and_replay(status, release):
     issue, identity, result, comments = fixture(status, release, "Young-Consultations/slugger")
     api = Fake(issue, comments)
@@ -502,7 +521,7 @@ def test_v51_slugger_exact_terminal_receipt_and_replay(status, release):
     assert api.effects == ["comment", "remove"]
 
 
-@pytest.mark.parametrize("release", ["ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"])
+@pytest.mark.parametrize("release", ["ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1", "ai-sdlc-v5.1.2"])
 def test_v51_unreviewed_target_denied_even_with_matching_receipt(release):
     issue, identity, result, comments = fixture(
         "verified", release, "Young-Consultations/portfolio-tasks"

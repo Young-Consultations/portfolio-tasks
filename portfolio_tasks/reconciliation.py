@@ -66,7 +66,22 @@ _V511_ADAPTERS = {
         "133a06106acfce58c889f664a9223513e07ad0ab",
     ),
 }
-_V51_RELEASE_ADAPTERS = {_V51_RELEASE: _V51_ADAPTERS, _V511_RELEASE: _V511_ADAPTERS}
+_V512_RELEASE = "ai-sdlc-v5.1.2"
+_V512_ADAPTERS = {
+    "Young-Consultations/consulting-playbook": (
+        "codex-adapter-v5.1.2",
+        "2c3ba084056ae100aaa4bacda9bdf33139b41973",
+    ),
+    "Young-Consultations/slugger": (
+        "codex-adapter-v5.1.2",
+        "ede0e79bcb137c4e5d5c319a046317a1d212a73a",
+    ),
+}
+_V51_RELEASE_ADAPTERS = {
+    _V51_RELEASE: _V51_ADAPTERS,
+    _V511_RELEASE: _V511_ADAPTERS,
+    _V512_RELEASE: _V512_ADAPTERS,
+}
 _RETIRED_SMOKE_SOURCE = "Young-Consultations/portfolio-tasks#176"
 _RETIRED_SMOKE_MARKER = "ai-sdlc-v5-smoke-reservation:v2"
 
@@ -247,7 +262,7 @@ def decide_missing_result_reconciliation(
         raise ReconciliationError("delivery already has a receiver-validated terminal result")
 
     release = binding["control_plane_release"]
-    v5 = release in {_V5_RELEASE, _V51_RELEASE, _V511_RELEASE}
+    v5 = release in {_V5_RELEASE, _V51_RELEASE, _V511_RELEASE, _V512_RELEASE}
     if v5:
         if not trusted_result_authors or not isinstance(comments, list):
             raise ReconciliationError("v5 result trust or comments unavailable")

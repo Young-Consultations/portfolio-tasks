@@ -30,6 +30,7 @@ TRUST = {
     "ai-sdlc-v5.0.0": "3cce887fc393fa80ed8f79308ca9b9c7241ce622",
     "ai-sdlc-v5.1.0": "cc86d370e9db713f804bac6902fb4597f2f3e592",
     "ai-sdlc-v5.1.1": "c026690af4f83e29ccb546af46e5b7b2d0872b81",
+    "ai-sdlc-v5.1.2": "218229b9c330af45d4bfe27764d2fe8d624d8f0b",
 }
 SOURCE_AUTHOR = "github-actions[bot]"
 RETIRED_SMOKE_SOURCE = REPOSITORY + "#176"
@@ -263,8 +264,13 @@ def decide(
         "ai-sdlc-v5.0.0",
         "ai-sdlc-v5.1.0",
         "ai-sdlc-v5.1.1",
+        "ai-sdlc-v5.1.2",
     }
-    if binding.get("control_plane_release") in {"ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"}:
+    if binding.get("control_plane_release") in {
+        "ai-sdlc-v5.1.0",
+        "ai-sdlc-v5.1.1",
+        "ai-sdlc-v5.1.2",
+    }:
         require(
             binding.get("target_repository")
             in {"Young-Consultations/consulting-playbook", "Young-Consultations/slugger"},

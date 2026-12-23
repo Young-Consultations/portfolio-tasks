@@ -24,6 +24,7 @@ ACCEPTED_CONTROL_PLANE_RELEASES = frozenset(
         "ai-sdlc-v5.0.0",
         "ai-sdlc-v5.1.0",
         "ai-sdlc-v5.1.1",
+        "ai-sdlc-v5.1.2",
     }
 )
 TRUSTED_ADMISSION_AUTHORS = frozenset({"mightyjoe909"})
@@ -360,9 +361,27 @@ V511_EXPECTED_TARGETS = [
 ]
 
 
+V512_EXPECTED_TARGETS = [
+    (
+        "Young-Consultations/consulting-playbook",
+        "codex-adapter-v5.1.2",
+        "2c3ba084056ae100aaa4bacda9bdf33139b41973",
+    ),
+    (
+        "Young-Consultations/slugger",
+        "codex-adapter-v5.1.2",
+        "ede0e79bcb137c4e5d5c319a046317a1d212a73a",
+    ),
+]
+
+
 @pytest.mark.parametrize(
     "release,targets",
-    [("ai-sdlc-v5.1.0", V51_EXPECTED_TARGETS), ("ai-sdlc-v5.1.1", V511_EXPECTED_TARGETS)],
+    [
+        ("ai-sdlc-v5.1.0", V51_EXPECTED_TARGETS),
+        ("ai-sdlc-v5.1.1", V511_EXPECTED_TARGETS),
+        ("ai-sdlc-v5.1.2", V512_EXPECTED_TARGETS),
+    ],
 )
 @pytest.mark.parametrize("target_index", [0, 1])
 def test_v51_exact_immutable_target_recovery(release, targets, target_index):
@@ -409,7 +428,7 @@ def test_v51_exact_immutable_target_recovery(release, targets, target_index):
             decide(comment_values=marked, run=run, run_log=log)
 
 
-@pytest.mark.parametrize("release", ["ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1"])
+@pytest.mark.parametrize("release", ["ai-sdlc-v5.1.0", "ai-sdlc-v5.1.1", "ai-sdlc-v5.1.2"])
 def test_v51_unknown_target_denied_before_lookup(release):
     values = comments(
         control_plane_release=release,
