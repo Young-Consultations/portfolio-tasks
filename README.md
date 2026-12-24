@@ -12,9 +12,26 @@ Read [`AI_CONTEXT.md`](AI_CONTEXT.md) first. The authority order is:
 3. approved architecture and interface documents
 4. [`docs/releases/next-mvp.md`](docs/releases/next-mvp.md)
 
-V5.10 adopted production source routing through the published immutable
-[`ai-sdlc-v5.0.0` router](docs/releases/5.0.0.md), with the closed
-`ai-sdlc-contract/v2` payload unchanged. Portfolio PR #177 adopted the immutable V5 source router; V5.12b accepted the specific controlled REAL delivery #178 and its terminal projection. V5.13 final owner acceptance remains pending. See the [organization V5.0.0 acceptance record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md). No additional REAL execution is authorized.
+## Current source-routing baseline (2026-12-23)
+
+Portfolio PR #184 migrated source routing to the published immutable
+`ai-sdlc-v5.1.2` router at organization commit
+`218229b9c330af45d4bfe27764d2fe8d624d8f0b` without changing the closed
+`ai-sdlc-contract/v2` payload. The source workflow's actual router pin is
+authoritative; the portfolio target itself remains disabled. Only consulting-playbook
+and Slugger are enabled under the organization activation record.
+
+The [December 23 owner closeout](https://github.com/Young-Consultations/.github/issues/129#issuecomment-8012446794)
+accepts SF-001 Core and Slugger target enablement. Verify-only [#185](https://github.com/Young-Consultations/portfolio-tasks/issues/185)
+passed; REAL [#186](https://github.com/Young-Consultations/portfolio-tasks/issues/186)
+returned an authenticated managed draft. This demonstrates a governed delivery,
+not intent satisfaction or integration acceptance; Slugger #122 and correction
+#123 are preserved unmerged. #178 remains the sole trusted implementation capture
+within its existing V5 trust domain. No additional REAL execution, replay, merge
+or deployment is authorized.
+
+Historical V5.10 source migration PR #177, V5.12b #178 acceptance, and V5.0.0
+release evidence remain release-specific. See the [V5.0.0 release record](https://github.com/Young-Consultations/.github/blob/37c84d0dbba03effc67ee5ee1819e77b5bc9e0c5/docs/releases/5.0.0.md).
 Historical 3.0.3 and 4.0.0 evidence remains release-specific.
 
 ## Historical Issue 135 recovery state
@@ -33,7 +50,7 @@ offline compatibility validation. Their approved Git blob identities are bound i
 [`config/mvp-conformance-pin.json`](config/mvp-conformance-pin.json); they are not
 repository-owned extensions or alternate contracts.
 
-The one target entry point is
+The one target entry point for this disabled historical portfolio adapter is
 [`.github/workflows/codex-execute.yml`](.github/workflows/codex-execute.yml). It exposes
 `workflow_dispatch` with exactly `execution_input_json` and `concurrency_group`, validates the
 closed execution schema and portfolio target policy, reconciles the canonical branch and managed
@@ -59,9 +76,8 @@ invocations, with all prohibited Codex, branch, commit, push, PR, merge, release
 production, and secret-output counters at zero.
 
 This evidence is target compatibility evidence, not activation or production readiness. The
-portfolio target remains disabled. The V5 source migration selects
-`ai-sdlc-v5.0.0`; organization activation continues to enable only
-`consulting-playbook`. Deployed Runtime Preflight and fresh-identity REAL acceptance passed separately for V5 #178. The historical stale-content-baseline defect [consulting-playbook #93](https://github.com/Young-Consultations/consulting-playbook/issues/93) was a predecessor acceptance concern. Rollback is deny-only; DEF-0105 remains accepted-risk. Never replay the finalized
+portfolio target remains disabled. The current source migration selects `ai-sdlc-v5.1.2`; organization activation
+enables exactly `consulting-playbook` and `slugger`. Deployed Runtime Preflight and fresh-identity REAL acceptance passed separately for V5 #178. The historical stale-content-baseline defect [consulting-playbook #93](https://github.com/Young-Consultations/consulting-playbook/issues/93) was a predecessor acceptance concern. Rollback is deny-only; DEF-0105 remains accepted-risk. Never replay the finalized
 delivery in [.github #111](https://github.com/Young-Consultations/.github/issues/111).
 The following 3.0.3 path is historical evidence. Fresh issue #154 verified the initial live route on 2.4.5. Issue #156 exposed the
 result-writer identity defect; issue #159 exposed the split-release receiver
@@ -71,7 +87,7 @@ cross-release reuse boundary. Fresh #159 REAL acceptance is complete: first
 delivery produced one receiver-validated `draft-pr-created` projection and PR
 #82; the unchanged second delivery returned `duplicate-reused` for the same
 branch and PR before Codex, with no second receiver forwarding or source
-terminal projection. Historical #121 was a separate human MVP disposition; current V5 closeout remains under organization #77.
+terminal projection. Historical #121 was a separate human MVP disposition; organization #77 is historical V5 evidence.
 
 GitHub Projects synchronization and Slugger issue mirroring remain outside the selected MVP. No
 workflow here mutates a Project or a sibling repository.
